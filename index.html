@@ -112,6 +112,7 @@ const FMM=n=>n>=1e8?(n/1e8).toFixed(1)+"억":n>=1e6?Math.round(n/1e6)+"백만":n
 let SN=30;
 
 function gp(p){
+  curPg=p;
   document.querySelectorAll('.page').forEach(e=>e.classList.toggle('on',e.id==='pg-'+p));
   document.querySelectorAll('.bnav .bi').forEach((e,i)=>e.classList.toggle('on',['list','chart','compare'][i]===p));
   if(p==='chart')renderChart();if(p==='compare')renderCompare();
@@ -131,6 +132,7 @@ function gf(){
   });
 }
 
+let curPg='list';
 function go(){
   const f=gf();
   const ts=f.reduce((s,d)=>s+d.netSales,0);
@@ -167,6 +169,9 @@ function go(){
     h+='</div></div>';
   });
   document.getElementById('listArea').innerHTML=h||'<div style="text-align:center;padding:30px;color:var(--t4)">검색 결과가 없습니다</div>';
+  // 현재 탭이 차트/비교면 함께 갱신
+  if(curPg==='chart')renderChart();
+  if(curPg==='compare')renderCompare();
 }
 
 function renderChart(){
